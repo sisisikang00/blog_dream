@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PostCard } from "@/components/PostCard";
 import { PostContent } from "@/components/PostContent";
+import { TitleCard } from "@/components/TitleCard";
 import { getCategoryLabel } from "@/lib/categories";
 import {
   formatDotDate,
@@ -116,6 +117,12 @@ export default async function BlogDetailPage({ params }: PageProps) {
               sizes="(max-width: 768px) 100vw, 768px"
             />
           </figure>
+        )}
+
+        {!post.thumbnail && (
+          <div className="my-7 border border-line">
+            <TitleCard title={post.title} category={post.category} size="hero" />
+          </div>
         )}
 
         <div className="mt-7">

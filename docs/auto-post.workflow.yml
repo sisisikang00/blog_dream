@@ -1,13 +1,14 @@
 # 이 파일을 저장소의 .github/workflows/auto-post.yml 로 옮겨야 자동 발행이 시작됩니다.
 # (GitHub 연동 도구는 workflows 폴더에 쓸 권한이 없어서 docs 폴더에 두었습니다.)
+# 자세한 순서는 docs/SETUP.md 를 보세요.
 # 옮긴 뒤 GitHub > Settings > Secrets and variables > Actions 에 아래 5개 비밀값을 넣어 주세요.
 #   EXAONE_API_KEY, EXAONE_BASE_URL, EXAONE_MODEL, NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 name: Dream Auto Post
 
 on:
   schedule:
-    # 하루 1회 (UTC 00:00 = 한국 시간 09:00). 승인 전에는 적은 양을 유지하세요.
-    - cron: "0 0 * * *"
+    # 하루 2회 (UTC 00:00, 09:00 = 한국 시간 09:00, 18:00).
+    - cron: "0 0,9 * * *"
   workflow_dispatch:
 
 permissions:

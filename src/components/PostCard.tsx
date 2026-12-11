@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getCategoryLabel } from "@/lib/categories";
+import { TitleCard } from "@/components/TitleCard";
 import { formatDotDate, type Post } from "@/lib/posts";
 
-/** 글 목록 카드. 대표 이미지가 없으면 카테고리 이름이 들어간 색 면으로 대신합니다. */
+/** 글 목록 카드. 대표 이미지가 없으면 제목 카드로 대신합니다. */
 export function PostCard({ post }: { post: Post }) {
   return (
     <article className="group flex flex-col border border-line bg-white transition-colors hover:border-accent">
@@ -19,11 +20,7 @@ export function PostCard({ post }: { post: Post }) {
             />
           </div>
         ) : (
-          <div className="flex aspect-video w-full items-center justify-center bg-night px-4 text-center">
-            <span className="text-sm font-bold tracking-widest text-gold">
-              {getCategoryLabel(post.category)}
-            </span>
-          </div>
+          <TitleCard title={post.title} category={post.category} />
         )}
         <div className="flex flex-1 flex-col gap-2 p-4">
           <span className="text-xs font-bold text-accent">{getCategoryLabel(post.category)}</span>
