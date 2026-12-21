@@ -1,11 +1,9 @@
-# 꿈풀이 사전 자동 발행. 자세한 설명은 docs/SETUP.md 를 보세요.
-# 필요한 Secrets: EXAONE_API_KEY, EXAONE_BASE_URL, EXAONE_MODEL, NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 name: Dream Auto Post
 
 on:
   schedule:
-    # 하루 2회 (UTC 00:00, 09:00 = 한국 시간 09:00, 18:00)
-    - cron: "0 0,9 * * *"
+    # 하루 2회 (UTC 01:30, 10:30 = 한국 시간 10:30, 19:30). 정각을 피해 다른 사이트와 시간을 분산합니다.
+    - cron: "30 1,10 * * *"
   workflow_dispatch:
 
 permissions:
@@ -14,7 +12,7 @@ permissions:
 jobs:
   generate-and-publish-post:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     env:
       EXAONE_API_KEY: ${{ secrets.EXAONE_API_KEY }}
       EXAONE_BASE_URL: ${{ secrets.EXAONE_BASE_URL }}
@@ -33,13 +31,6 @@ jobs:
             fi
           done
           exit "$missing"
-
-      - name: Random delay for natural publishing time (scheduled runs only)
-        if: github.event_name == 'schedule'
-        run: |
-          DELAY=$(( (RANDOM % 2700) + 60 ))
-          echo "발행 시간 분산: ${DELAY}초 대기"
-          sleep "$DELAY"
 
       - name: Checkout repository
         uses: actions/checkout@v4
