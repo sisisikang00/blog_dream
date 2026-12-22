@@ -305,9 +305,32 @@ async function makeThumb(
   }
 }
 
+/** 저장 권한이 있는 키인지 글을 쓰기 전에 확인합니다. 키 값은 어디에도 출력하지 않습니다. */
+function checkSupabaseKey(key: string | undefined): void {
+  const guide =
+    "Supabase > Settings > API Keys 에서 service_role 키(또는 sb_secret_ 키)를 복사해 GitHub Secrets의 SUPABASE_SERVICE_ROLE_KEY에 다시 넣어 주세요.";
+  if (!key) throw new Error(`SUPABASE_SERVICE_ROLE_KEY가 없습니다. ${guide}`);
+  if (key.startsWith("sb_secret_")) return;
+  if (key.startsWith("sb_publishable_")) {
+    throw new Error(`SUPABASE_SERVICE_ROLE_KEY에 공개용(publishable) 키가 들어 있습니다. ${guide}`);
+  }
+  let role = "";
+  try {
+    role = String(JSON.parse(Buffer.from(key.split(".")[1] ?? "", "base64url").toString("utf8")).role ?? "");
+  } catch {
+    // 아래에서 형식 오류로 처리
+  }
+  if (role === "service_role") return;
+  if (role === "anon") {
+    throw new Error(`SUPABASE_SERVICE_ROLE_KEY에 공개용(anon) 키가 들어 있습니다. ${guide}`);
+  }
+  throw new Error(`SUPABASE_SERVICE_ROLE_KEY가 Supabase 키 형식이 아닙니다. ${guide}`);
+}
+
 async function main() {
   loadEnvFile();
   const isDryRun = process.argv.includes("--dry-run");
+  if (!isDryRun) checkSupabaseKey(process.env.SUPABASE_SERVICE_ROLE_KEY?.trim());
 
   if (!fs.existsSync(KEYWORDS_FILE)) {
     throw new Error(`키워드 파일을 찾을 수 없습니다: ${KEYWORDS_FILE}`);
