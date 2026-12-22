@@ -2,7 +2,7 @@ name: Dream Auto Post
 
 on:
   schedule:
-    # 하루 2회 (UTC 01:30, 10:30 = 한국 시간 10:30, 19:30). 정각을 피해 다른 사이트와 시간을 분산합니다.
+    # 하루 2회, 비공개로 저장하고 확인한 글만 공개합니다. (UTC 01:30, 10:30 = 한국 시간 10:30, 19:30). 정각을 피해 다른 사이트와 시간을 분산합니다.
     - cron: "30 1,10 * * *"
   workflow_dispatch:
 
@@ -43,7 +43,7 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Generate dream post and publish to Supabase
+      - name: Generate dream post and save as draft
         run: npm run auto-post
 
       - name: Commit and push updated data/keywords.json
@@ -55,5 +55,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/keywords.json
-          git commit -m "chore(auto-post): mark published keyword as done"
+          git commit -m "chore(auto-post): mark drafted keyword as done"
           git push

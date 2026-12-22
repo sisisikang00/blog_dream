@@ -16,7 +16,7 @@ export function SiteHeader() {
           <input
             type="search"
             name="q"
-            placeholder="꿈 검색 (예: 뱀, 이빨)"
+            placeholder="꿈 검색 (예: 용, 복숭아)"
             aria-label="꿈 검색"
             className="w-36 border border-white/30 bg-transparent px-3 py-1.5 text-sm text-white placeholder:text-white/50 focus:border-gold focus:outline-none sm:w-56"
           />

@@ -17,7 +17,7 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${SITE_NAME} (${SITE_NAME_EN}) | 꿈 해몽 사전`,
+    default: `${SITE_NAME} (${SITE_NAME_EN}) | 태몽·길몽·흉몽 풀이`,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
