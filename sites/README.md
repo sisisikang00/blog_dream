@@ -1,0 +1,12 @@
+# 블로그 네 개 (캐드 · 분실물 · 나들이 · 문구)
+
+| 블로그 | 폴더 | 주소 | Vercel 프로젝트 |
+| --- | --- | --- | --- |
+| 도면 응급실 | `content/cad` | cad.sisidetail.space | cad-blog |
+| 분실물 찾기 노트 | `content/lost` | lost.sisidetail.space | lost-blog |
+| 대구 근교 나들이 | `content/trip` | trip.sisidetail.space | trip-blog |
+| 한 줄 문구 노트 | `content/word` | word.sisidetail.space | word-blog |
+
+- **글 추가:** `content/<블로그>/영문-주소.md` 파일을 만들고 push 하면 자동으로 배포됩니다. 머리말에 `draft: true`를 넣으면 공개되지 않습니다.
+- **이름·색·카테고리:** `src/lib/sites.ts`
+- **내 컴퓨터에서 보기:** `NEXT_PUBLIC_SITE=cad npm run dev`
