@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DISCLAIMER, OPERATOR, SITE_NAME } from "@/lib/site";
+import { DISCLAIMER, OPERATOR, SITE_NAME, SITE_NAME_TOPIC } from "@/lib/site";
 
 export const metadata: Metadata = { title: "이용약관" };
 
@@ -7,7 +7,7 @@ export default function TermsPage() {
   return (
     <article className="mx-auto max-w-3xl space-y-7 py-4 leading-7 text-ink">
       <h1 className="text-3xl font-black">이용약관</h1>
-      <p>{SITE_NAME}은 {OPERATOR}이 운영하는 정보 제공 웹사이트입니다.</p>
+      <p>{SITE_NAME_TOPIC} {OPERATOR}이 운영하는 정보 제공 웹사이트입니다.</p>
 
       <section className="space-y-2">
         <h2 className="text-xl font-extrabold">콘텐츠 이용</h2>

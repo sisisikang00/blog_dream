@@ -6,8 +6,11 @@
 /** 같은 Supabase DB를 쓰는 다른 블로그(PickNote, SheetFix, 꿈풀이 사전)와 글을 구분하는 값. 바꾸지 마세요. */
 export const SITE_ID = "dream";
 
-export const SITE_NAME = "꿈해몽·운세 사전";
-export const SITE_NAME_EN = "Dream & Fortune Dictionary";
+export const SITE_NAME = "문노트";
+
+/** 이름 끝 받침에 맞춰 "은/는"을 붙입니다. */
+export const SITE_NAME_TOPIC = SITE_NAME + ((SITE_NAME.charCodeAt(SITE_NAME.length - 1) - 0xac00) % 28 ? "은" : "는");
+export const SITE_NAME_EN = "MoonNote";
 export const SITE_TAGLINE = "태몽·길몽·흉몽 풀이와 띠·별자리·사주의 기준 날짜를 정리합니다";
 export const SITE_DESCRIPTION =
   "태몽·길몽·흉몽을 전통 해몽과 심리학 관점으로 나눠 정리하고, 입춘과 절기 시각을 계산해 띠·별자리·사주의 기준 날짜를 알려 주는 사전입니다.";

@@ -2,6 +2,9 @@ import { SITE } from "@/lib/sites";
 
 export const SITE_ID = SITE.id;
 export const SITE_NAME = SITE.name;
+
+/** 이름 끝 받침에 맞춰 "은/는"을 붙입니다. */
+export const SITE_NAME_TOPIC = SITE_NAME + ((SITE_NAME.charCodeAt(SITE_NAME.length - 1) - 0xac00) % 28 ? "은" : "는");
 export const SITE_NAME_EN = SITE.nameEn;
 export const SITE_TAGLINE = SITE.tagline;
 export const SITE_DESCRIPTION = SITE.description;

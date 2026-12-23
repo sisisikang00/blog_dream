@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PostCard } from "@/components/PostCard";
 import { CATEGORIES } from "@/lib/categories";
 import { getPublishedPosts } from "@/lib/posts";
+import { SITE } from "@/lib/sites";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 
 export const revalidate = 60;
@@ -13,6 +14,7 @@ export default async function HomePage() {
     <div className="space-y-12">
       <section className="border border-line bg-soft px-6 py-10 sm:px-10">
         <h1 className="text-3xl font-black leading-tight text-ink sm:text-4xl">{SITE_NAME}</h1>
+        <p className="mt-2 text-lg font-extrabold text-accent">{SITE.headline}</p>
         <p className="mt-3 max-w-2xl text-base leading-7 text-sub">
           {SITE_TAGLINE}.
         </p>

@@ -27,9 +27,9 @@ export interface SiteConfig {
 export const SITES: Record<string, SiteConfig> = {
   cad: {
     id: "cad",
-    name: "도면 응급실",
-    nameEn: "CAD & SketchUp Fix",
-    url: "https://cad.sisidetail.space",
+    name: "레이어노트",
+    nameEn: "LayerNote",
+    url: "https://layernote.sisidetail.space",
     headline: "오토캐드·스케치업 문제 해결",
     tagline: "오토캐드와 스케치업에서 막히는 문제를 증상부터 찾아 해결합니다",
     description:
@@ -50,10 +50,10 @@ export const SITES: Record<string, SiteConfig> = {
   },
   lost: {
     id: "lost",
-    name: "분실물 찾기 노트",
-    nameEn: "Lost & Found Note",
-    url: "https://lost.sisidetail.space",
-    headline: "잃어버린 곳별 연락처와 순서",
+    name: "로스트픽",
+    nameEn: "LostPick",
+    url: "https://lostpick.sisidetail.space",
+    headline: "분실물 찾는 곳과 연락처",
     tagline: "지하철·택시에서 물건을 잃어버렸을 때 어디에 먼저 연락할지 정리합니다",
     description:
       "지하철 유실물센터 연락처, 택시 차량번호 찾는 법, 주운 물건의 보상금과 보관 기간까지 분실물에 필요한 정보를 모았습니다.",
@@ -73,10 +73,10 @@ export const SITES: Record<string, SiteConfig> = {
   },
   trip: {
     id: "trip",
-    name: "대구 근교 나들이",
-    nameEn: "Daegu Weekend",
-    url: "https://trip.sisidetail.space",
-    headline: "대구·경북 축제와 나들이 일정",
+    name: "위크픽",
+    nameEn: "WeekPick",
+    url: "https://weekpick.sisidetail.space",
+    headline: "대구 근교 축제·나들이",
     tagline: "대구와 경북에서 열리는 축제의 날짜와 시간을 주최 측 발표로 확인해 정리합니다",
     description:
       "대구·경북 축제의 날짜, 시간, 장소를 모으고 날씨로 취소되기 쉬운 행사는 확인하는 방법까지 함께 정리합니다.",
@@ -96,10 +96,10 @@ export const SITES: Record<string, SiteConfig> = {
   },
   word: {
     id: "word",
-    name: "한 줄 문구 노트",
-    nameEn: "Short Message Note",
-    url: "https://word.sisidetail.space",
-    headline: "그대로 옮겨 쓰는 짧은 문구",
+    name: "멘트픽",
+    nameEn: "MentPick",
+    url: "https://mentpick.sisidetail.space",
+    headline: "화환·안내문·인사말 문구 모음",
     tagline: "화환, 안내문, 인사말처럼 막상 쓰려면 막히는 짧은 글을 상황별로 모았습니다",
     description:
       "개업 화환 문구, 가게 휴무 안내문, 퇴사 인사처럼 짧지만 고민되는 글을 받는 사람과 상황에 맞춰 골라 쓸 수 있게 정리합니다.",

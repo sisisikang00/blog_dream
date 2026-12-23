@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CATEGORIES } from "@/lib/categories";
-import { DISCLAIMER, OPERATOR, SITE_NAME } from "@/lib/site";
+import { DISCLAIMER, OPERATOR, SITE_NAME, SITE_NAME_TOPIC } from "@/lib/site";
 
 export const metadata: Metadata = { title: "소개" };
 
@@ -10,7 +10,7 @@ export default function AboutPage() {
     <article className="mx-auto max-w-3xl space-y-6 py-4 leading-7 text-ink">
       <h1 className="text-3xl font-black">{SITE_NAME} 소개</h1>
       <p>
-        {SITE_NAME}은 자주 꾸는 꿈을 장면별로 나누어, 전통 해몽에서 전해지는 풀이와 심리학적
+        {SITE_NAME_TOPIC} 자주 꾸는 꿈을 장면별로 나누어, 전통 해몽에서 전해지는 풀이와 심리학적
         관점의 해석을 함께 정리합니다. 띠·별자리·사주는 운세를 점치기보다 입춘과 절기처럼 기준이
         되는 날짜와 시각을 계산해 정리합니다.
       </p>

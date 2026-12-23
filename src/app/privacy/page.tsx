@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { OPERATOR, SITE_NAME } from "@/lib/site";
+import { OPERATOR, SITE_NAME, SITE_NAME_TOPIC } from "@/lib/site";
 
 export const metadata: Metadata = { title: "개인정보처리방침" };
 
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       <section className="space-y-2">
         <h2 className="text-xl font-extrabold">수집하는 정보</h2>
         <p>
-          {SITE_NAME}은 회원가입과 댓글 기능이 없으며, 이름·연락처 같은 개인정보를 직접
+          {SITE_NAME_TOPIC} 회원가입과 댓글 기능이 없으며, 이름·연락처 같은 개인정보를 직접
           수집하지 않습니다. 검색창에 입력한 검색어는 검색 결과를 보여 주는 데에만 쓰이고
           별도로 저장하지 않습니다.
         </p>
