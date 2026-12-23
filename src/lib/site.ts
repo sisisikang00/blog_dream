@@ -6,11 +6,11 @@
 /** 같은 Supabase DB를 쓰는 다른 블로그(PickNote, SheetFix, 꿈풀이 사전)와 글을 구분하는 값. 바꾸지 마세요. */
 export const SITE_ID = "dream";
 
-export const SITE_NAME = "태몽·길몽·흉몽 사전";
-export const SITE_NAME_EN = "Dream Omen Dictionary";
-export const SITE_TAGLINE = "태몽·길몽·흉몽으로 불리는 꿈을 전통 해몽과 심리 해석으로 나눠 정리합니다";
+export const SITE_NAME = "꿈해몽·운세 사전";
+export const SITE_NAME_EN = "Dream & Fortune Dictionary";
+export const SITE_TAGLINE = "태몽·길몽·흉몽 풀이와 띠·별자리·사주의 기준 날짜를 정리합니다";
 export const SITE_DESCRIPTION =
-  "용·호랑이·과일 태몽부터 길몽과 흉몽으로 알려진 꿈까지, 소재별로 전통 해몽의 풀이와 심리학적 관점을 함께 정리한 꿈 풀이 사전입니다.";
+  "태몽·길몽·흉몽을 전통 해몽과 심리학 관점으로 나눠 정리하고, 입춘과 절기 시각을 계산해 띠·별자리·사주의 기준 날짜를 알려 주는 사전입니다.";
 
 export const OPERATOR = "SISIDETAIL";
 export const DEFAULT_SITE_URL = "https://dream.sisidetail.space";
@@ -19,8 +19,23 @@ export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
 
 /** 모든 글 아래와 푸터에 들어가는 안내 문구 */
 export const DISCLAIMER =
-  "태몽·길몽·흉몽 풀이는 전통적으로 전해지는 해석과 심리학적 관점을 정리한 참고 자료이며, 앞날이나 결과, 아이의 성별을 알려 주지 않습니다.";
+  "꿈 풀이와 운세는 전통적으로 전해지는 해석을 정리한 참고 자료이며, 앞날이나 결과, 아이의 성별을 알려 주지 않습니다.";
 
 export function getSiteUrl(): string {
   return (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, "");
+}
+
+export function pageMeta(path: string, title?: string, description?: string) {
+  const url = `${getSiteUrl()}${path === "/" ? "" : path}`;
+  return {
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website" as const,
+      locale: "ko_KR",
+      url,
+      siteName: SITE_NAME,
+      title: title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} (${SITE_NAME_EN})`,
+      description: description || SITE_DESCRIPTION,
+    },
+  };
 }

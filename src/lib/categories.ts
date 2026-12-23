@@ -20,6 +20,26 @@ export const CATEGORIES: CategoryItem[] = [
     name: "흉몽",
     description: "흉몽으로 알려진 꿈이 전통에서 어떻게 풀이되는지, 심리적으로는 어떻게 보는지 정리",
   },
+  {
+    slug: "newyear",
+    name: "신년운세",
+    description: "2027 정미년처럼 해마다 바뀌는 간지와, 그해와 띠의 전통적인 관계",
+  },
+  {
+    slug: "tti",
+    name: "띠",
+    description: "띠가 바뀌는 날(입춘), 1·2월생 띠 확인표, 띠 사이의 전통 관계",
+  },
+  {
+    slug: "star",
+    name: "별자리",
+    description: "해마다 조금씩 달라지는 별자리 경계 날짜·시각과 별자리 기본 정보",
+  },
+  {
+    slug: "saju",
+    name: "사주·만세력",
+    description: "절기, 월주, 일주처럼 사주를 세울 때 쓰는 기준과 계산법",
+  },
 ];
 
 export function getCategoryLabel(slug: string): string {

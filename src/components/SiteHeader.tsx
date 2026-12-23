@@ -16,8 +16,8 @@ export function SiteHeader() {
           <input
             type="search"
             name="q"
-            placeholder="꿈 검색 (예: 용, 복숭아)"
-            aria-label="꿈 검색"
+            placeholder="검색 (예: 용, 입춘)"
+            aria-label="글 검색"
             className="w-36 border border-white/30 bg-transparent px-3 py-1.5 text-sm text-white placeholder:text-white/50 focus:border-gold focus:outline-none sm:w-56"
           />
           <button
@@ -40,6 +40,11 @@ export function SiteHeader() {
               </Link>
             </li>
           ))}
+          <li className="shrink-0">
+            <Link href="/tools" className="block px-3 py-2.5 text-sm font-semibold text-gold hover:text-white">
+              띠·별자리 계산기
+            </Link>
+          </li>
         </ul>
       </nav>
     </header>

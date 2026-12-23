@@ -11,7 +11,8 @@ export default function AboutPage() {
       <h1 className="text-3xl font-black">{SITE_NAME} 소개</h1>
       <p>
         {SITE_NAME}은 자주 꾸는 꿈을 장면별로 나누어, 전통 해몽에서 전해지는 풀이와 심리학적
-        관점의 해석을 함께 정리하는 꿈 해석 사전입니다.
+        관점의 해석을 함께 정리합니다. 띠·별자리·사주는 운세를 점치기보다 입춘과 절기처럼 기준이
+        되는 날짜와 시각을 계산해 정리합니다.
       </p>
 
       <section className="space-y-2">

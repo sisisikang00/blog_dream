@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { normalizeContent } from "@/lib/normalize-content";
 
 const IMAGE_BLOCK_REGEX = /^!\[([^\]]*)\]\((https?:\/\/[^\s)]+|\/[^\s)]+)\)$/;
@@ -9,8 +10,17 @@ const TABLE_LINE = /^\s*\|.*\|\s*$/;
 
 /** 인라인 마크다운(**굵게**, `코드`)을 안전하게 React 노드로 렌더링합니다. */
 function renderInline(text: string): React.ReactNode[] {
-  const tokens = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  const tokens = text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(\/[^\s)]*\))/g);
   return tokens.map((token, i) => {
+    // 사이트 안쪽 링크만 허용합니다: [계산기](/tools)
+    const link = token.match(/^\[([^\]]+)\]\((\/[^\s)]*)\)$/);
+    if (link) {
+      return (
+        <Link key={i} href={link[2]} className="font-semibold text-accent underline underline-offset-2">
+          {link[1]}
+        </Link>
+      );
+    }
     if (token.startsWith("**") && token.endsWith("**") && token.length > 4) {
       return (
         <strong key={i} className="font-bold text-ink">
